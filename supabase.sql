@@ -6,6 +6,8 @@ create table public.tasks (
   completed boolean default false
 );
 
+grant select, insert, update, delete on public.tasks to anon;
+
 alter table public.tasks enable row level security;
 
 create policy "public select" on public.tasks for select to anon using (true);
